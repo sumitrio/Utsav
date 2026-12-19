@@ -8,7 +8,7 @@ A rebranded fork of [Opensky](https://github.com/saadkamal/opensky), maintained 
 
 **Utsav is a free AI desktop agent for macOS, Windows and Linux.** Tell it what to do by voice or text. It can open apps, point to buttons, click, scroll and type across windows. Sign in with ChatGPT, use your own API key, or [keep everything on your computer](docs/local.md). Voice works as soon as you install it on Mac and Windows.
 
-**[Upstream Opensky downloads](#upstream-downloads)** · [33-second demo](https://saadkamal.github.io/opensky/#demo) · [Quick start](#quick-start) · [Compare with Skydive](#opensky-vs-openai-skydive) · [FAQ](#frequently-asked-questions) · [74 languages](docs/languages/README.md)
+**[Utsav downloads](#downloads)** · [33-second demo](https://saadkamal.github.io/opensky/#demo) · [Quick start](#quick-start) · [Compare with Skydive](#opensky-vs-openai-skydive) · [FAQ](#frequently-asked-questions) · [74 languages](docs/languages/README.md)
 
 **📣 [Thank you, and where I want to take Opensky](ANNOUNCEMENT.md).** A note from Saad to everyone who’s using Opensky or helping to build it.
 
@@ -21,27 +21,35 @@ A rebranded fork of [Opensky](https://github.com/saadkamal/opensky), maintained 
 **“Can you pull up the reviews?”** I was shopping for a pink camera. Opensky found the only review and pointed out that it was for the white version. [How I recorded it](#shopping-by-voice).
 
 <p align="center">
-  <a href="https://github.com/saadkamal/opensky/actions/workflows/ci.yml"><img alt="Build and test" src="https://github.com/saadkamal/opensky/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/saadkamal/opensky/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/saadkamal/opensky?color=2768ed&amp;label=download"></a>
+  <a href="https://github.com/sumitrio/Utsav/actions/workflows/ci.yml"><img alt="Build and test" src="https://github.com/sumitrio/Utsav/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/sumitrio/Utsav/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/sumitrio/Utsav?color=2768ed&amp;label=download"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1767d6"></a>
   <a href="docs/linux.md"><img alt="Omarchy setup" src="https://img.shields.io/badge/Omarchy-Hyprland-165d74"></a>
 </p>
 
-## Upstream downloads
+## Downloads
 
-[Opensky 0.9.3](https://github.com/saadkamal/opensky/releases/tag/v0.9.3) · [SHA-256 checksums](https://github.com/saadkamal/opensky/releases/download/v0.9.3/SHA256SUMS) · [Build from source](#build-from-source)
+[Utsav releases](https://github.com/sumitrio/Utsav/releases) · [Build from source](#build-from-source)
 
-These are upstream Opensky packages, not Utsav builds. Build this fork from source until Utsav publishes its own releases.
+The first Utsav release is not published yet. The signed `v0.9.3` release will include Windows downloads only; Mac and Linux users can use the upstream packages below for now.
 
-| Desktop               | Download                                                                                                                                                                                                                       | First launch                                                                                                             |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| macOS · Apple Silicon | [**Mac installer (.dmg)**](https://github.com/saadkamal/opensky/releases/download/v0.9.3/Opensky-0.9.3-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.3/Opensky-0.9.3-mac-arm64.zip)       | Open the DMG and drag Opensky to Applications.                                                                           |
-| Windows · x64         | [**Windows installer (.exe)**](https://github.com/saadkamal/opensky/releases/download/v0.9.3/Opensky-0.9.3-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.3/Opensky-0.9.3-win-x64.zip) | Run Setup. For the ZIP, extract the whole folder and open `Opensky.exe`.                                                 |
-| Linux · x64           | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.9.3/Opensky-0.9.3-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.3/Opensky-0.9.3-linux-x64.tar.gz)        | Install the [desktop tools](docs/linux.md) and make the AppImage executable. For tar.gz, extract it and run `./opensky`. |
+| Platform | Install | Alternative |
+| --- | --- | --- |
+| Windows · x64 | [Setup](https://github.com/sumitrio/Utsav/releases/latest/download/Utsav-0.9.3-win-x64-Setup.exe) | [Portable ZIP](https://github.com/sumitrio/Utsav/releases/latest/download/Utsav-0.9.3-win-x64.zip) |
 
-**The Mac and Windows downloads are signed.** Apple also notarized the Mac app and disk image.
+Windows downloads are signed by Sumit Bera.
 
-**Updating from 0.8.0 or earlier?** Your AI, keys and settings stay. The app looks different and setup is new, so you may want to run **Settings → More → Set up again**. Leave Smart App Control enabled on Windows.
+### Upstream Opensky packages (not Utsav builds)
+
+Until Utsav publishes its first release, the upstream Opensky packages remain available: [Opensky 0.9.3](https://github.com/saadkamal/opensky/releases/tag/v0.9.3) · [SHA-256 checksums](https://github.com/saadkamal/opensky/releases/download/v0.9.3/SHA256SUMS).
+
+| Platform | Upstream download |
+| --- | --- |
+| Mac · Apple silicon | [Disk image](https://github.com/saadkamal/opensky/releases/download/v0.9.3/Opensky-0.9.3-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.3/Opensky-0.9.3-mac-arm64.zip) |
+| Windows · x64 | [Setup](https://github.com/saadkamal/opensky/releases/download/v0.9.3/Opensky-0.9.3-win-x64-Setup.exe) · [Portable ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.3/Opensky-0.9.3-win-x64.zip) |
+| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.3/Opensky-0.9.3-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.3/Opensky-0.9.3-linux-x64.tar.gz) |
+
+**Coming from Opensky?** Utsav stores its settings separately; it won’t copy your existing AI keys or preferences. Set up Utsav again after installing it. Leave Smart App Control enabled on Windows.
 
 **Try it without an account or API key.** When setup asks you to choose an AI, press **Decide later** and finish. Type `label Hello` in the bar and press Enter. A label appears on your screen. Next, type `open downloads` to open your Downloads folder. Both commands run on your computer.
 

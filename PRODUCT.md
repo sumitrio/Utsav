@@ -1103,7 +1103,7 @@ Things we know about. [The roadmap](ROADMAP.md) says what comes next, and [the o
 
 ## Your first day
 
-1. **Use it.** [Download Opensky](README.md#download), go through setup and do the three practice tasks. Then try “Show numbers”, and press Stop in the middle of something.
+1. **Use it.** [Download Utsav](README.md#downloads), go through setup and do the three practice tasks. Then try “Show numbers”, and press Stop in the middle of something.
 2. **Read [what happens when you ask for something](#what-happens-when-you-ask-for-something)** and [asking first](#asking-first). Those two explain most decisions in the code.
 3. **Look through [every screen](design/SCREENS.md)**, or open [the prototype](design/prototype.html) in your browser and click around.
 4. **Run it yourself.** You need Node.js 24. [CONTRIBUTING.md](CONTRIBUTING.md#run-a-local-copy) has the commands.

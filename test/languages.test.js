@@ -237,13 +237,13 @@ test("README animations and play previews link to their own players", () => {
 });
 
 test("translated READMEs keep installation, provider and support details current", () => {
-  const downloads = (page) =>
+  const upstreamDownloads = (page) =>
     new Set(
       page.match(
         /https:\/\/github\.com\/saadkamal\/opensky\/releases\/download\/[^)\s"]+/g,
       ),
     );
-  const expected = downloads(
+  const expected = upstreamDownloads(
     readFileSync(join(root, "../../README.md"), "utf8"),
   );
   assert.ok(expected.size > 0);
@@ -256,7 +256,7 @@ test("translated READMEs keep installation, provider and support details current
   };
   for (const file of guides) {
     const page = readFileSync(join(root, file), "utf8");
-    assert.deepEqual(downloads(page), expected, file);
+    assert.deepEqual(upstreamDownloads(page), expected, file);
     for (const term of [
       "Settings → More → Updates",
       "npm ci",

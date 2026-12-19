@@ -1,0 +1,111 @@
+name: Prepare Windows release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    environment: utsav-signing
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check release tag
+        shell: pwsh
+        run: |
+          $version = node -p 'require("./package.json").version'
+          if ($env:GITHUB_REF_NAME -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$' -or
+              $env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Release tag must match package version v$version"
+          }
+      - run: node scripts/check-lockfile.js
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm run smoke
+      - run: npm run servers
+      - name: Build and sign Windows downloads
+        shell: pwsh
+        env:
+          WIN_CSC_LINK: ${{ secrets.WINDOWS_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CSC_KEY_PASSWORD }}
+        run: |
+          if (!$env:WIN_CSC_LINK) {
+            throw "Configure WINDOWS_CSC_LINK in the utsav-signing environment"
+          }
+          if (!$env:WIN_CSC_KEY_PASSWORD) {
+            throw "Configure WINDOWS_CSC_KEY_PASSWORD in the utsav-signing environment"
+          }
+          npx electron-builder --win nsis zip --x64 --publish never --config.win.forceCodeSigning=true
+          if ($LASTEXITCODE -ne 0) { throw "Windows packaging failed" }
+      - name: Verify Windows signatures and package contents
+        shell: pwsh
+        run: |
+          $version = node -p 'require("./package.json").version'
+          ./scripts/verify-windows.ps1 -Path "dist/Utsav-$version-win-x64-Setup.exe"
+          $expanded = Join-Path $env:RUNNER_TEMP 'utsav-release'
+          Expand-Archive -LiteralPath "dist/Utsav-$version-win-x64.zip" -DestinationPath $expanded
+          ./scripts/verify-windows.ps1 -Path $expanded
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-windows-x64
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            dist/Utsav-*-win-x64-Setup.exe
+            dist/Utsav-*-win-x64.zip
+            dist/latest.yml
+            dist/*.blockmap
+
+  draft:
+    needs: [windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: release-*
+          path: release
+          merge-multiple: true
+      - name: Generate release checksums
+        run: |
+          set -euo pipefail
+          cd release
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 |
+            sort -z | xargs -0 sha256sum > SHA256SUMS
+          test -s SHA256SUMS
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          files=(release/*)
+          gh release create "$TAG" "${files[@]}" \
+            --draft --verify-tag --title "Utsav ${TAG#v}" --generate-notes
+          release_id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .id)
+          release_url=$(gh release view "$TAG" --json url --jq .url)
+          {
+            echo "## Draft Utsav release"
+            echo
+            echo "- Release: $release_url"
+            echo "- Draft ID for the verification workflow: $release_id"
+            echo "- Verify the Windows downloads before publishing."
+          } >> "$GITHUB_STEP_SUMMARY"
