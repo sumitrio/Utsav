@@ -1,16 +1,16 @@
 {
-  "name": "opensky",
-  "productName": "Opensky",
+  "name": "utsav",
+  "productName": "Utsav",
   "version": "0.9.3",
   "private": true,
   "description": "Control your desktop by voice or text",
-  "author": "Saad Kamal and Opensky contributors",
+  "author": "Sumit Bera",
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
     "cli": "node bin/opensky-cli.js",
     "test": "node --test",
-    "pack": "npm run servers && electron-builder --dir --config.appId=app.opensky.desktop.dev --config.mac.extendInfo.CFBundleDisplayName=\"Opensky Dev\"",
+    "pack": "npm run servers && electron-builder --dir --config.appId=com.sumitrio.utsav.dev --config.mac.extendInfo.CFBundleDisplayName=\"Utsav Dev\"",
     "dist": "npm run servers && electron-builder",
     "servers": "node scripts/whisper.js && node scripts/llama.js",
     "whisper": "node scripts/whisper.js",
@@ -21,7 +21,7 @@
     "design": "node scripts/design.js",
     "design:screens": "node scripts/start.js scripts/design-screens.js",
     "audit:deps": "node scripts/check-dependencies.js && npm audit --include=dev --include=optional --include=peer --audit-level=moderate && npm audit signatures",
-    "dist:linux": "electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='Opensky-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='Utsav-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
     "test:chatgpt": "node scripts/start.js scripts/check-chatgpt.js",
     "test:gnome": "node scripts/start.js scripts/check-gnome.js",
     "test:gemini": "node scripts/check-gemini.js",
@@ -36,7 +36,7 @@
     "costs": "node scripts/costs.js"
   },
   "build": {
-    "appId": "app.opensky.desktop",
+    "appId": "com.sumitrio.utsav",
     "files": [
       "app/**",
       "assets/**",
@@ -45,9 +45,9 @@
     "npmRebuild": false,
     "publish": {
       "provider": "generic",
-      "url": "https://github.com/saadkamal/opensky/releases/latest/download/",
+      "url": "https://github.com/sumitrio/Utsav/releases/latest/download/",
       "publisherName": [
-        "Monstar Lab Pte Ltd"
+        "Sumit Bera"
       ]
     },
     "mac": {
@@ -81,7 +81,7 @@
         "\\.(pak|bin|dat|car|asar|icns)$"
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Opensky listens while voice control is active."
+        "NSMicrophoneUsageDescription": "Utsav listens while voice control is active."
       },
       "files": [
         "app/**",
@@ -156,7 +156,7 @@
         "assets/icon.png"
       ]
     },
-    "artifactName": "Opensky-${version}-${os}-${arch}.${ext}",
+    "artifactName": "Utsav-${version}-${os}-${arch}.${ext}",
     "extraResources": [
       "LICENSE"
     ],
@@ -168,7 +168,7 @@
       "oneClick": true,
       "perMachine": false,
       "packElevateHelper": false,
-      "artifactName": "Opensky-${version}-win-${arch}-Setup.exe"
+      "artifactName": "Utsav-${version}-win-${arch}-Setup.exe"
     }
   },
   "devDependencies": {
@@ -189,11 +189,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saadkamal/opensky.git"
+    "url": "git+https://github.com/sumitrio/Utsav.git"
   },
-  "homepage": "https://github.com/saadkamal/opensky",
+  "homepage": "https://github.com/sumitrio/Utsav",
   "bugs": {
-    "url": "https://github.com/saadkamal/opensky/issues"
+    "url": "https://github.com/sumitrio/Utsav/issues"
   },
   "engines": {
     "node": ">=22.13.0"

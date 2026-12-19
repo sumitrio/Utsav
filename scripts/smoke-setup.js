@@ -58,7 +58,7 @@ module.exports = async function checkSetup({
     await title("Voice needs one more step");
     await next();
   } else {
-    await title("Let Opensky hear you");
+    await title("Let Utsav hear you");
     if (mac) {
       access.refuse = true;
       await next();
@@ -182,7 +182,7 @@ module.exports = async function checkSetup({
     "the practice to notice a finished request",
   );
   await run('go("ready")');
-  await title("Opensky is ready");
+  await title("Utsav is ready");
   await until(() => !find("coach"), "the practice panel to close");
   // Closing setup here must not start it again next time.
   assert.equal(

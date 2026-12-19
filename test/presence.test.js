@@ -106,7 +106,7 @@ test("the hidden window behind the Windows taskbar button lets Opensky quit", ()
   )(
     (name) => (name === "electron" ? electron : load(name)),
     module,
-    { platform: "win32", execPath: "Opensky.exe" },
+    { platform: "win32", execPath: "Utsav.exe" },
     path.dirname(file),
   );
   const chosen = [];

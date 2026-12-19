@@ -6,7 +6,7 @@ const path = require("node:path");
 const { Login, LOGIN_FLAG } = require("../app/login");
 
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "opensky-login-"));
-const desktop = (xdg) => path.join(xdg, "autostart", "opensky.desktop");
+const desktop = (xdg) => path.join(xdg, "autostart", "utsav.desktop");
 
 // Read an Exec line the way a session does: unescape the desktop entry string
 // first, then split and unquote the arguments, then resolve field codes.
@@ -44,7 +44,7 @@ const execArgs = (value) => {
 
 test("Linux writes an XDG autostart entry for the AppImage and removes it", () => {
   const xdg = temp();
-  const appimage = "/home/u/Apps/Opensky-0.6.3-linux-x64.AppImage";
+  const appimage = "/home/u/Apps/Utsav-0.6.3-linux-x64.AppImage";
   const login = new Login({
     platform: "linux",
     env: { XDG_CONFIG_HOME: xdg, APPIMAGE: appimage },
@@ -56,11 +56,12 @@ test("Linux writes an XDG autostart entry for the AppImage and removes it", () =
   const text = fs.readFileSync(desktop(xdg), "utf8");
   assert.match(text, /^\[Desktop Entry\]\n/);
   assert.match(text, /^Type=Application$/m);
-  assert.match(text, /^Name=Opensky$/m);
+  assert.match(text, /^Name=Utsav$/m);
+  assert.match(text, /^Icon=utsav$/m);
   assert.match(text, new RegExp(`^Exec="${appimage}" ${LOGIN_FLAG}$`, "m"));
   assert.match(text, /^Terminal=false$/m);
   assert.match(text, /^X-GNOME-Autostart-enabled=true$/m);
-  assert.match(text, /^X-Opensky-Managed=true$/m);
+  assert.match(text, /^X-Utsav-Managed=true$/m);
   login.set(false);
   assert.equal(login.enabled(), false);
   assert.equal(fs.existsSync(desktop(xdg)), false);
@@ -238,7 +239,7 @@ test("Windows reports an entry disabled in Task Manager as off", () => {
   const login = new Login({
     platform: "win32",
     app,
-    execPath: "C:\\Opensky.exe",
+    execPath: "C:\\Utsav.exe",
   });
   assert.equal(login.enabled(), false);
 });
@@ -263,7 +264,7 @@ function fakeApp(initial = { openAtLogin: false }) {
 
 test("Windows login items use the packaged executable and --login at get and set", () => {
   const app = fakeApp();
-  const execPath = "C:\\Program Files\\Opensky\\Opensky.exe";
+  const execPath = "C:\\Program Files\\Utsav\\Utsav.exe";
   const login = new Login({
     platform: "win32",
     app,
@@ -318,7 +319,7 @@ test("macOS uses Electron mainAppService login item and does not rely on a flag"
   const login = new Login({
     platform: "darwin",
     app,
-    argv: ["/Applications/Opensky.app"],
+    argv: ["/Applications/Utsav.app"],
   });
   assert.equal(login.available(), true);
   login.set(true);

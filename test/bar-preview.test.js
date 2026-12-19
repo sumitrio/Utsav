@@ -270,7 +270,7 @@ test("a reply is shown as text, with only bold, lists and web addresses formatte
 test("download progress doesn't cover a reply or come back after it is closed", async () => {
   const { get, ui, text } = loadBar();
   const update = (percent) =>
-    ui("update", { title: "Getting Opensky 0.10", text: "", percent });
+    ui("update", { title: "Getting Utsav 0.10", text: "", percent });
   await update(0);
   await update(40);
   assert.equal(get("sheet").querySelector(".prog i").style.width, "40%");
