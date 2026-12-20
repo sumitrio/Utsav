@@ -31,11 +31,11 @@ A rebranded fork of [Opensky](https://github.com/saadkamal/opensky), maintained 
 
 [Utsav releases](https://github.com/sumitrio/Utsav/releases) · [Build from source](#build-from-source)
 
-The first Utsav release is not published yet. The signed `v0.9.7` release will include Windows downloads only; Mac and Linux users can use the upstream packages below for now.
+The first Utsav release is not published yet. The signed `v0.9.8` release will include Windows downloads only; Mac and Linux users can use the upstream packages below for now.
 
 | Platform | Install | Alternative |
 | --- | --- | --- |
-| Windows · x64 | [Setup](https://github.com/sumitrio/Utsav/releases/latest/download/Utsav-0.9.7-win-x64-Setup.exe) | [Portable ZIP](https://github.com/sumitrio/Utsav/releases/latest/download/Utsav-0.9.7-win-x64.zip) |
+| Windows · x64 | [Setup](https://github.com/sumitrio/Utsav/releases/latest/download/Utsav-0.9.8-win-x64-Setup.exe) | [Portable ZIP](https://github.com/sumitrio/Utsav/releases/latest/download/Utsav-0.9.8-win-x64.zip) |
 
 Windows downloads are signed by Sumit Bera.
 

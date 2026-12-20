@@ -105,9 +105,10 @@ jobs:
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           files=(release/*)
           gh release create "$TAG" "${files[@]}" \
+            --repo "$GITHUB_REPOSITORY" \
             --draft --verify-tag --title "Utsav ${TAG#v}" --generate-notes
           release_id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .id)
-          release_url=$(gh release view "$TAG" --json url --jq .url)
+          release_url=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url --jq .url)
           {
             echo "## Draft Utsav release"
             echo
