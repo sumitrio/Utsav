@@ -1,9 +1,13 @@
 # Verify one installer or a complete extracted Windows x64 package.
 param(
   [Parameter(Mandatory)][string]$Path,
-  [string]$Publisher = "Sumit Bera"
+  [string]$Publisher = "Sumit Bera",
+  [string]$PublisherThumbprint = $env:WINDOWS_CSC_THUMBPRINT
 )
 $ErrorActionPreference = "Stop"
+if ($PublisherThumbprint -and $PublisherThumbprint -notmatch '^[A-Fa-f0-9]{40}$') {
+  throw "Invalid pinned Windows signing certificate thumbprint"
+}
 
 function Assert-Publisher([string]$File, [string]$Expected) {
   $sig = Get-AuthenticodeSignature -LiteralPath $File
@@ -27,11 +31,41 @@ function Assert-Publisher([string]$File, [string]$Expected) {
     }
     return
   }
-  if ($sig.Status -ne "Valid" -or !$sig.TimeStamperCertificate -or
-      $sig.SignerCertificate.GetNameInfo("SimpleName", $false) -ne $Expected) {
+  $signer = $sig.SignerCertificate
+  $nameMatches = $signer -and $signer.GetNameInfo("SimpleName", $false) -eq $Expected
+  $thumbprintMatches = $PublisherThumbprint -and
+    $signer -and $signer.Thumbprint -eq $PublisherThumbprint
+  $thumbprintRequired = $Expected -eq "Sumit Bera" -and $PublisherThumbprint
+  $untrustedRootOnly = $false
+  if ($signer -and $signer.Subject -eq $signer.Issuer) {
+    $chain = [Security.Cryptography.X509Certificates.X509Chain]::new()
+    try {
+      $chain.ChainPolicy.RevocationMode = [Security.Cryptography.X509Certificates.X509RevocationMode]::NoCheck
+      $chainBuilds = $chain.Build($signer)
+      $chainStatuses = @(
+        $chain.ChainStatus |
+          ForEach-Object { $_.Status } |
+          Where-Object {
+            $_ -ne [Security.Cryptography.X509Certificates.X509ChainStatusFlags]::NoError
+          }
+      )
+      $untrustedRootOnly = !$chainBuilds -and
+        $chainStatuses.Count -eq 1 -and
+        $chainStatuses[0] -eq [Security.Cryptography.X509Certificates.X509ChainStatusFlags]::UntrustedRoot
+    } finally {
+      $chain.Dispose()
+    }
+  }
+  $validSelfSigned = $sig.Status -in @("NotTrusted", "UnknownError") -and
+    $Expected -eq "Sumit Bera" -and
+    $thumbprintMatches -and
+    $untrustedRootOnly
+  if (($sig.Status -ne "Valid" -and !$validSelfSigned) -or
+      !$sig.TimeStamperCertificate -or !$nameMatches -or
+      ($thumbprintRequired -and !$thumbprintMatches)) {
     throw "Expected a timestamped signature from $Expected on $File. $($sig.StatusMessage) Type=$($sig.SignatureType) signer=$($sig.SignerCertificate.Subject) timestamp=$($sig.TimeStamperCertificate.Subject)"
   }
-  Write-Host "Verified $File and timestamp from $($sig.TimeStamperCertificate.Subject)"
+  Write-Host "Verified $File from $($signer.Subject) and timestamp from $($sig.TimeStamperCertificate.Subject)"
 }
 
 $item = Get-Item -LiteralPath $Path -Force

@@ -51,6 +51,10 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: ./test/verify-windows.ps1
+      - name: Test certificate pinning for self-signed Windows releases
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./test/windows-signing-thumbprint.ps1
       - name: Package and inspect application
         run: npm run pack -- --publish never
       - name: Transcribe a recording with the packaged speech server

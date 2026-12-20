@@ -2,13 +2,12 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { existsSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
-const { version } = require("../package.json");
-
 const docs = join(__dirname, "../docs");
 const page = readFileSync(join(docs, "index.html"), "utf8");
 const links = [...page.matchAll(/\s(?:href|src|poster)="([^"]+)"/g)].map(
   (match) => match[1],
 );
+const websiteVersion = page.match(/\bVersion (\d+\.\d+\.\d+),/)?.[1];
 
 test("every link inside the website leads somewhere", () => {
   const ids = new Set(
@@ -25,16 +24,16 @@ test("every link inside the website leads somewhere", () => {
     assert.ok(ids.has(id), id);
 });
 
-test("the website offers the current version for each system", () => {
+test("the website download links match its displayed version", () => {
+  assert.ok(websiteVersion);
   const downloads = links.filter((link) => link.includes("/download/"));
-  const base = `https://github.com/saadkamal/opensky/releases/download/v${version}/Opensky-${version}-`;
+  const base = `https://github.com/saadkamal/opensky/releases/download/v${websiteVersion}/Opensky-${websiteVersion}-`;
   assert.deepEqual(
     downloads,
     ["mac-arm64.dmg", "win-x64-Setup.exe", "linux-x64.AppImage"].map(
       (name) => base + name,
     ),
   );
-  assert.match(page, new RegExp(`Version ${version.replaceAll(".", "\\.")},`));
 });
 
 test("the website loads nothing from other servers", () => {

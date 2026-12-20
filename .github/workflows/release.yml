@@ -38,6 +38,12 @@ jobs:
       - run: npm run check
       - run: npm run smoke
       - run: npm run servers
+      - name: Pin the self-signed release certificate for verification
+        shell: pwsh
+        env:
+          WINDOWS_CSC_LINK: ${{ secrets.WINDOWS_CSC_LINK }}
+          WINDOWS_CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CSC_KEY_PASSWORD }}
+        run: ./scripts/get-windows-signing-thumbprint.ps1
       - name: Build and sign Windows downloads
         shell: pwsh
         env:
@@ -50,7 +56,7 @@ jobs:
           if (!$env:WIN_CSC_KEY_PASSWORD) {
             throw "Configure WINDOWS_CSC_KEY_PASSWORD in the utsav-signing environment"
           }
-          npx electron-builder --win nsis zip --x64 --publish never --config.win.forceCodeSigning=true
+          node scripts/build-windows-release.js --win nsis zip --x64 --publish never --config.win.forceCodeSigning=true
           if ($LASTEXITCODE -ne 0) { throw "Windows packaging failed" }
       - name: Verify Windows signatures and package contents
         shell: pwsh
