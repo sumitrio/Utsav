@@ -107,8 +107,13 @@ jobs:
           gh release create "$TAG" "${files[@]}" \
             --repo "$GITHUB_REPOSITORY" \
             --draft --verify-tag --title "Utsav ${TAG#v}" --generate-notes
-          release_id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .id)
-          release_url=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url --jq .url)
+          release_details=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.tag_name == env.TAG and .draft) | [.id, .html_url] | @tsv')
+          if [[ -z "$release_details" ]]; then
+            echo "Could not find draft release for $TAG" >&2
+            exit 1
+          fi
+          IFS=$'\t' read -r release_id release_url <<< "$release_details"
           {
             echo "## Draft Utsav release"
             echo

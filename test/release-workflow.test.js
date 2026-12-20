@@ -15,6 +15,14 @@ test("draft release commands target the repository without a checkout", () => {
   );
   assert.match(
     workflow,
-    /gh release view "\$TAG" --repo "\$GITHUB_REPOSITORY"/,
+    /gh api "repos\/\$GITHUB_REPOSITORY\/releases\?per_page=100"/,
   );
+});
+
+test("draft release details are read from the draft-visible releases list", () => {
+  assert.match(
+    workflow,
+    /releases\?per_page=100".*--jq '\.\[\] \| select\(\.tag_name == env\.TAG and \.draft\)/s,
+  );
+  assert.doesNotMatch(workflow, /releases\/tags\/\$TAG/);
 });
